@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112">
+<defs><linearGradient id="linen" x2="1" y2="1"><stop stop-color="#f0d5a2"/><stop offset="1" stop-color="#9a7647"/></linearGradient></defs>
+<ellipse cx="47" cy="104" rx="30" ry="4" fill="#332e23" opacity=".55"/>
+<!-- Hem, work breeches, wrapped legs and worn shoes. -->
+<path d="M32 63h33l-2 17-6 15 7 5-1 5H48l-4-6 3-16-5-5-4 12-4 10 1 6H17l-2-4 10-7 3-19z" fill="#4a3527" stroke="#29251b" stroke-width="2.5"/>
+<path d="M29 84l8-3-1 9-5 8-7 2 2-9zm21-3 9 1-3 14 4 3-9-1-3-4z" fill="#a78960"/><path d="M26 90h8m-9 4 7 1m18-8h8m-9 4h8" fill="none" stroke="#70563b" stroke-width="1.4"/>
+<!-- Patched linen, rolled sleeves, and plain rope belt. -->
+<path d="M36 32l-11 9-8 13 6 9 12-10-5 21 14 3 22-6-4-21 7 7 7-6-9-14-13-7z" fill="url(#linen)" stroke="#4b3628" stroke-width="2"/>
+<path d="M26 40l5-4 3 8-7 12-5 1-4-4zm33-7 7 3 8 14-5 3-7-7z" fill="#dbba86"/><path d="M31 63l15 2 18-7 1 4-16 7-19-2z" fill="#6d5033"/>
+<path d="M44 65l6-1 1 5-4 4-4-1z" fill="#d5ae70"/><path d="M45 53l9-4 5 7-9 4z" fill="#8f8058" stroke="#6f5b3f"/><path d="M45 56l10-4m-6 7 7-6" fill="none" stroke="#d6b884" opacity=".8"/>
+<!-- Sun-browned hands and a wooden farm rake, no weapons or armour. -->
+<path d="M18 54l6 4-3 9-8 3-4-6 4-6zm53-2 7-3 6 6-2 7-7-1-5-5z" fill="#b77d51" stroke="#5d3f2c" stroke-width="1.4"/>
+<path d="M77 96L85 22m-7 1 13 1m-12-5v6m5-5v5m5-4v5" fill="none" stroke="#63452b" stroke-width="2.1" stroke-linecap="round"/><path d="M78 93l7-70" stroke="#b58c53" stroke-width=".8"/>
+<!-- Face and cloth cap. -->
+<path d="M36 17l9-7 12 4 5 9-2 10-10 8-11-5-4-10z" fill="#b97f55" stroke="#50382a" stroke-width="2"/>
+<path d="M37 21l5-6 10-1 6 8-4 13-7 3-7-4z" fill="#d7a473"/><path d="M37 24l5-2v2zm12-2 6 1v2l-6-1zm-1 2-2 6 4 1m-9 2 5 3 7-3" fill="none" stroke="#64422f" stroke-width="1.2"/>
+<path d="M33 21l3-10 10-5 10 2 8 7-1 5-9-3-13 1-7 6z" fill="#655037" stroke="#392c22" stroke-width="2"/><path d="M36 17l7-7 10-1 7 6-10-1-9 2z" fill="#957853"/>
+</svg>

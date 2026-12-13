@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 224" role="img" aria-label="Стоящий герой в плаще">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#413a36"/><stop offset=".48" stop-color="#76644a"/><stop offset="1" stop-color="#252b25"/></linearGradient>
+ <linearGradient id="cape" x2="1" y2="1"><stop stop-color="#526e67"/><stop offset=".55" stop-color="#334b46"/><stop offset="1" stop-color="#26312e"/></linearGradient>
+ <linearGradient id="face" x2="1" y2="1"><stop stop-color="#e7b985"/><stop offset="1" stop-color="#996448"/></linearGradient>
+ <pattern id="grain" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M0 1h2v1H0M4 6h2v1H4M2 8h1v1H2" fill="#fff4bd" opacity=".12"/><path d="M1 4h1v1H1m5-5h1v1H6m-2 8h2v1H4" fill="#100b08" opacity=".19"/></pattern>
+</defs>
+<path d="M0 0h192v224H0z" fill="#251f19"/><path d="M7 7h178v210H7z" fill="url(#bg)" stroke="#ba9460"/>
+<path d="M13 150l22-11 19 5 11-11 21 8 49-5 45 15v60H13z" fill="#3c4539"/><path d="M19 129V56l8-10 19-4 14 7v71l-14 11zM137 119V57l12-12 18 4 11 11v69z" fill="#4d4a3b" opacity=".75"/>
+<path d="M13 171l46-22 75-12 45 22v53H13z" fill="#35423a"/><ellipse cx="94" cy="201" rx="55" ry="9" fill="#282922"/>
+<path d="M82 65L64 72l-11 12-5 31-12 66 15 5 39-28 20-1 36 21 8-7-13-71-10-22-23-13z" fill="#242923" stroke="#211e19" stroke-width="4"/>
+<path d="M82 67L64 77l-8 12-6 36-12 56 15-2 30-24 10-30 15 15 36 34 4-11-10-50-8-27-23-18z" fill="url(#cape)"/>
+<path d="M110 89l17 23 13 48-15-11-13-23-5-23zM80 87l-8 45-22 39 13-41 4-34z" fill="#698478" opacity=".49"/>
+<path d="M77 122l-4 31 3 31-8 13 2 5h22l5-10-4-33 6-11 9 17 5 25-1 9 5 4h24l-1-6-13-9-3-36-11-26z" fill="#302824" stroke="#221e1b" stroke-width="5"/>
+<path d="M78 143l12 2-3 19 2 29-12 3 4-11-5-28zm25 4 11 3 8 39-10 2-4-24z" fill="#797060"/><path d="M73 190l14-5 5 8-4 6H73zm41-2 10-2 13 11-1 3h-19z" fill="#4b362b"/>
+<path d="M72 76l14-12h22l15 13 8 19-13 21-3 20-31 5-14-10 4-27-9-12z" fill="#a98a5d" stroke="#25251e" stroke-width="3"/>
+<path d="M82 76l13-6 13 7 7 16-4 26-9 9-19-4-6-11 3-16z" fill="#4e5650"/><path d="M86 79l9-5 13 6 5 10-3 12-21 5-9-8z" fill="#999889"/><path d="M80 103l18 3 12-6-3 10-16 6-12-2zm0 16 15 1 12-7-1 7-11 7-14-3z" fill="#71786b"/>
+<path d="M71 125l47-7 1 9-46 10z" fill="#4c362a"/><path d="M95 124l10-2 1 7-10 2z" fill="#e2b872"/><path d="M98 125l4-1 1 4-4 1z" fill="#655036"/>
+<path d="M59 90l13 5-5 16-12 15-7-2 1-12zm67 0 8 8 6 23-6 8-10-6-7-17z" fill="#597066" stroke="#2f332b" stroke-width="2"/>
+<path d="M49 119l8 2 1 9-4 6-7-1-3-6zm83 2 7-2 5 6-2 8-7 3-5-6z" fill="#b27952"/><path d="M48 123h6v3h-6zm89 0 4 3-2 4-5-1z" fill="#deae7d"/>
+<path d="M79 53l6 12 1 9 14 6 13-9V57l6-13-5-18-12-8-15 2-10 12z" fill="#322823" stroke="#251d18" stroke-width="3"/>
+<path d="M81 40l5-11 16-4 12 8 1 14-6 12-9 10-12-4-5-10zm9 27 9 4 11-6v7l-9 6-10-4z" fill="url(#face)"/>
+<path d="M84 44l7-3h3l-1 3-6 1zm16-3 9-2 2 3-11 2z" fill="#442b24"/><path d="M96 42l-3 11 7 1 2-2-6-1z" fill="#aa6b47"/><path d="M85 56l6 4 6-2 4 1 8-5-4 9-6 5-11-4z" fill="#604032"/><path d="M92 60l9 1 4-3-3 4-8 1z" fill="#dba973"/>
+<path d="M80 45l-3-12 7-10 14-5 12 2 9 8-1 14-5-6-5-9-14 4-9 8-1 9z" fill="#48352b"/><path d="M80 32l11-10 13-2 9 5-15 1-8 5-8 7z" fill="#7d5a44"/>
+<path d="M72 78l7 7 3 7-7 5-6-3-3-7z" fill="#d7ab67"/><path d="M71 84l6 1 2 4-5 4-4-2z" fill="#81613e"/>
+<path d="M9 9h174v206H9z" fill="url(#grain)" pointer-events="none"/>
+</svg>

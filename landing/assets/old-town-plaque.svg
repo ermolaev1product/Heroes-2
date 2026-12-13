@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 66" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#97623a"/><stop offset=".13" stop-color="#795033"/><stop offset=".5" stop-color="#69432c"/><stop offset=".56" stop-color="#62412b"/><stop offset=".72" stop-color="#754a2e"/><stop offset="1" stop-color="#583924"/>
+  </linearGradient>
+  <pattern id="pin" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 0h4v1h1v4H5v1H1V5H0V1h1z" fill="#241a15"/><path d="M1 1h3v1H2v2H1z" fill="#c09258"/><path d="M4 2h1v3H3V4h1z" fill="#6f5037"/></pattern>
+ </defs>
+ <!-- Two hand-cut boards with a dark iron shoe on each end. -->
+ <path d="M6 9h287l5 5v42l-5 5H6l-5-5V14z" fill="#17100d"/>
+ <path d="M6 6h288l4 4v42l-4 6H6l-4-5V10z" fill="#573a28"/>
+ <path d="M7 7h286l3 4v39l-4 5H8l-4-4V11z" fill="url(#wood)"/>
+ <path d="M9 8h283M5 12v37m3 3h283l4-4" fill="none" stroke="#b88756" stroke-width="1.5"/>
+ <path d="M9 12h78l4 1h91l8-1h101M8 32h64l11 1h131l6-1h73M8 49h49l11-1h82l12 1h125" fill="none" stroke="#402c23" stroke-width="1.25" opacity=".72"/>
+ <path d="M14 33h56l12 1h131l7-1h60M22 14h45m141 1h71M159 50h78" stroke="#ab7a4d" opacity=".73" fill="none"/>
+ <path d="M36 18h40l13 2h53m53-1h58l15 1M26 41h71l11 1h45m28 0h75l8-1" fill="none" stroke="#3b261c" opacity=".35"/>
+ <path d="M5 10h10v42H5zm279 0h11v42h-11z" fill="#3b3029" stroke="#261c17" stroke-width="1.5"/>
+ <path d="M7 11h6v2H8v37H7zm279 0h7v2h-6v37h-1z" fill="#978068" opacity=".7"/>
+ <path d="M7 17h6v6H7zm0 24h6v6H7zm279-24h6v6h-6zm0 24h6v6h-6z" fill="url(#pin)"/>
+ <path d="M8 55h284l-1 1H9z" fill="#301f18"/>
+</svg>

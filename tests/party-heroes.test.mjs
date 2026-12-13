@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as R from '../dist/rules.mjs';
+import {wasScouted,updateScouting} from '../dist/scout-vision.mjs';
+test('2500 gold hires a second hero once, not an extra stack for the commander',()=>{
+ const s=R.fresh(2,'grand-march',true),home=R.LANDMARKS[0],gold=s.gold,army=s.army.ward;
+ assert.equal(R.enlistHero(s,home),true);
+ assert.equal(s.gold,gold-2500);
+ assert.equal(s.army.ward,army);
+ assert.equal(s.heroReserve.army.ward,6);
+ assert.equal(R.enlistHero(s,home),false);
+ assert.equal(R.switchPartyHero(s),true);
+ assert.equal(s.activeHeroId,'scout');assert.equal(s.army.ward,6);assert.ok(R.same(s.hero,home));
+});
+test('switching after saving preserves separate hero coordinates, skills, routes and movement',()=>{
+ let s=R.fresh(2,'grand-march',true),home=R.LANDMARKS[0];
+ R.enlistHero(s,home);
+ s.hero={x:home.x+1,y:home.y};s.move=825;s.destination={id:'wood'};s.attack=1;
+ R.grantXP(s,300);R.learnSkill(s,'logistics');
+ s=JSON.parse(JSON.stringify(s));
+ assert.ok(R.switchPartyHero(s));
+ assert.equal(s.move,1500);assert.equal(s.destination,undefined);assert.equal(s.attack,0);
+ s.hero={x:home.x,y:home.y-2};s.move=1100;s.destination={id:'camp'};
+ updateScouting(s,R.W,R.H,R.LANDMARKS);
+ assert.ok(wasScouted(s,s.heroReserve.hero,R.W,R.H));
+ assert.ok(R.switchPartyHero(s));
+ assert.equal(s.move,925);assert.equal(s.destination.id,'wood');assert.equal(s.attack,1);
+ R.nextDay(s);
+ assert.equal(s.move,1600);assert.equal(s.heroReserve.move,1500);
+ assert.equal(s.heroReserve.destination.id,'camp');
+});
+test('when the enemy catches the other hero, that army fights; defeat still ends the party',()=>{
+ const s=R.fresh(2,'grand-march',true),home=R.LANDMARKS[0];
+ R.enlistHero(s,home); s.day=7;
+ const near=R.route(s.rival,home)[0];s.heroReserve.hero=near;
+ assert.equal(R.worldTurn(s),'rival');
+ assert.equal(s.activeHeroId,'scout');
+ const b=R.battle(s,'rival');
+ assert.equal(b.units.find(u=>u.team==='p').initial,6);
+ for(const u of b.units)if(u.team==='p')u.hp=0;
+ assert.equal(R.settle(s,b),'lost');
+ assert.equal(s.end,'lost');
+ assert.ok(R.same(s.heroReserve.hero,home));
+});

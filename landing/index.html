@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#21160e"><meta name="robots" content="noindex,nofollow">
+ <meta name="description" content="Неофициальный фан-проект, вдохновлённый Heroes of Might and Magic II. Пошаговая стратегия в браузере.">
+ <title>Heroes of Might and Magic II · Фан-проект</title>
+ <link rel="icon" href="assets/icon.png"><link rel="preload" as="image" href="assets/laneway.webp">
+ <link rel="stylesheet" href="style.css?v=retro-boards2"><script type="module" src="front.js?v=retro3"></script>
+<link rel="preload" as="script" href="./menu-music.js?v=1">
+</head>
+<body>
+<audio id="front-theme" src="./assets/candles-over-the-road.mp3" preload="auto" loop hidden aria-hidden="true"></audio>
+<script src="./menu-music.js?v=1"></script>
+<a class="skip" href="#screen">К меню игры</a>
+<main>
+ <section class="cabinet" id="screen" aria-labelledby="game-title">
+  <div class="bezel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="game-picture">
+   <img class="alley" src="assets/laneway.webp" alt="" width="640" height="480" fetchpriority="high">
+   <div class="lantern left" aria-hidden="true"></div><div class="lantern right" aria-hidden="true"></div>
+   <div class="title-crest">
+    <svg viewBox="0 0 94 70" aria-hidden="true"><path d="M47 5 83 15v19c0 15-12 24-36 31C23 58 11 49 11 34V15z" fill="#2a2118" stroke="#2e2114" stroke-width="6"/><path d="M47 5 83 15v19c0 15-12 24-36 31C23 58 11 49 11 34V15z" fill="#48301d" stroke="#c29a52" stroke-width="3"/><path d="M31 38 25 23l13 5 9-11 9 11 13-5-6 15zM31 42h32v6H31z" fill="#efd187" stroke="#24180e" stroke-width="2"/><path d="M33 48h28M48 21v15" fill="none" stroke="#b87834" stroke-width="2"/></svg>
+    <h1 id="game-title" lang="en"><span>Heroes</span><span class="name-2"><small>of</small> Might <small>and</small> Magic <b>II</b></span></h1>
+   </div>
+   <nav class="game-commands" aria-label="Главное меню">
+    <a class="board primary-board" href="https://play.heroandcrown.com/?kingdoms=1&amp;v=81" aria-label="Начать игру: выбрать замок и сложность"><span>Начать игру</span></a>
+    <a class="board" href="https://play.heroandcrown.com/?lobby=campaigns"><span>Кампании</span></a>
+    <a class="board" id="friend-open" aria-haspopup="dialog" href="https://amber-march-online.ermolife.chatgpt.site/"><span>Матч с другом</span></a>
+    <a class="board" href="https://play.heroandcrown.com/?tutorial=1"><span>Впервые играю</span></a>
+    <a class="board" href="https://play.heroandcrown.com/"><span>Продолжить игру</span></a>
+   </nav>
+   <div class="door-reflection" aria-hidden="true"></div>
+   <p class="corner-label">Неофициальный фан-проект</p>
+  </div>
+ </section>
+</main>
+<dialog id="friend-dialog" aria-labelledby="friends-title">
+ <header><div><p class="eyebrow">ДВА ИГРОКА</p><h2 id="friends-title">Матч с другом</h2></div><form method="dialog"><button aria-label="Закрыть">✕</button></form></header>
+ <a href="https://amber-march-online.ermolife.chatgpt.site/?mode=live"><strong>Онлайн</strong><small>Играете одновременно, без таймера.</small><span aria-hidden="true">→</span></a>
+ <a href="https://amber-march-online.ermolife.chatgpt.site/?mode=daily"><strong>День на ход</strong><small>У каждого 24 часа на ход.</small><span aria-hidden="true">→</span></a>
+</dialog>
+
+</body></html>

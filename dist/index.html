@@ -1,0 +1,159 @@
+<!doctype html><html lang="ru" class="gameBoot"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#2b2118"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./art/app-192.png"><link rel="icon" href="./art/app-192.png"><meta name="description" content="Герой и корона — авторское приключение в духе классических пошаговых стратегий."><title>Герой и корона · Тест кампаний</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./classic.css?v=114.1"><link rel="stylesheet" href="./troops.css?v=111"><link rel="stylesheet" href="./flag-title.css?v=1">
+<link rel="modulepreload" href="./game.mjs?v=114">
+<link rel="preload" as="image" href="./art/amber-town-day.webp">
+<link rel="modulepreload" href="./first-steps.mjs?v=60">
+<link rel="modulepreload" href="./map-description.mjs">
+<link rel="modulepreload" href="./rival-development.mjs?v=111">
+<link rel="modulepreload" href="./scout-vision.mjs?v=111">
+<link rel="modulepreload" href="./map-camera.mjs?v=41">
+<link rel="modulepreload" href="./troop-reference.mjs?v=41">
+<link rel="modulepreload" href="./classic-ui.mjs">
+<link rel="modulepreload" href="./achievements.mjs?v=41">
+<link rel="modulepreload" href="./campaign-progress.mjs?v=41">
+<link rel="modulepreload" href="./adventure-motion.mjs?v=51">
+<link rel="modulepreload" href="./march-sound.mjs?v=112">
+<link rel="modulepreload" href="./knight-town.mjs?v=111">
+<link rel="modulepreload" href="./classic-ground.mjs?v=41">
+<link rel="modulepreload" href="./rules.mjs?v=111"><link rel="modulepreload" href="./kingdoms.mjs?v=81"><link rel="modulepreload" href="./adventure-objectives.mjs?v=111">
+<link rel="modulepreload" href="./scenarios.mjs?v=111"><link rel="modulepreload" href="./nearby-loot.mjs?v=100"><link rel="modulepreload" href="./hero-growth.mjs">
+<link rel="modulepreload" href="./campaign-chapters.mjs?v=41">
+<link rel="modulepreload" href="./art.mjs?v=113">
+<link rel="modulepreload" href="./landscape-composition.mjs">
+<link rel="modulepreload" href="./fog-bank.mjs?v=62">
+<link rel="modulepreload" href="./map-detail.mjs?v=41">
+<link rel="modulepreload" href="./woodland.mjs?v=49">
+<link rel="modulepreload" href="./scene-ground.mjs">
+<link rel="modulepreload" href="./relief-light.mjs">
+<link rel="modulepreload" href="./classic-ground.mjs?v=19">
+<style>
+html.gameBoot{background:#201711}
+html.gameBoot .shell,html.gameBoot dialog{visibility:hidden}
+html.gameBoot dialog::backdrop{background:#201711}
+.bootLoader{display:none}
+html.gameBoot .bootLoader{display:grid;place-content:center;position:fixed;inset:0;z-index:2;text-align:center;color:#f6d89b;font:700 1rem/1.4 Georgia,serif;visibility:hidden;animation:boot-appear 0s .45s forwards}
+.bootLoader a{color:#f6d89b;font-size:.9rem;margin-top:10px;visibility:hidden;animation:boot-appear 0s 12s forwards}
+@keyframes boot-appear{to{visibility:visible}}
+</style>
+<script>
+{const q=new URLSearchParams(location.search),direct=q.get("pilot")==="knight"||q.has("testChapter")||q.get("tutorial")==="1"||q.get("adventure")==="1"||q.get("kingdoms")==="1";
+ if(!direct&&q.get("lobby")!=="maps"&&q.get("lobby")!=="campaigns"&&q.get("show")!=="troops"){
+  for(const file of ["amber-alley.webp","menu-sign.svg"]){const cover=document.createElement("link");cover.rel="preload";cover.as="image";cover.href="./art/"+file;cover.fetchPriority="high";document.head.append(cover);}
+ }
+}
+</script>
+</head><body>
+<script type="module">
+import { menuTheme,menuMusicPreference } from './march-sound.mjs?v=112';
+const q=new URLSearchParams(location.search);
+const direct=!!history.state?.heroCrown?.scenario||q.get('pilot')==='knight'||q.has('testChapter')||q.get('tutorial')==='1'||q.get('adventure')==='1'||q.get('test')==='living-road'||q.get('show')==='troops';
+if(menuMusicPreference()&&!direct)menuTheme(['maps','campaigns'].includes(q.get('lobby'))||q.get('kingdoms')==='1'||q.has('testCampaign')?'scenarios':'title');
+</script>
+<div class="bootLoader" role="status"><span id="bootStatus">Открываю игру…</span><a href="">Попробовать снова</a></div>
+<script>if(new URLSearchParams(location.search).get('lobby')==='campaigns')document.getElementById('bootStatus').textContent='Открываю кампании…';</script>
+<p id="mapReadyStatus" role="status" hidden>Открываю карту…</p>
+<div id="scenarioTransition" role="status"><span>Открываю карту…</span></div>
+<div class="shell">
+<header class="classic-title"><div class="brand"><span class="seal" aria-hidden="true">♜</span><h1>Герой и корона</h1></div><div class="headerRight"><button id="mainMenu" aria-label="Главное меню">Меню</button><button id="scenarios">Кампания и карты</button><button id="quest">Задача</button><button id="fieldGuideOpen" type="button" aria-label="Открыть справочник войск">Войска</button><button id="puzzleOpen" type="button" hidden>Карта-загадка</button><button id="playerNameOpen" type="button">Ник игрока</button><button id="options" type="button" aria-label="Настройки" title="Настройки"><span aria-hidden="true">⚙</span></button><button id="exitGame" type="button" aria-label="Закрыть игру и вернуться в меню" title="Вернуться в главное меню">×</button></div></header>
+<main class="layout" id="layout"><section aria-label="Игровая область" class="stage"><div class="stagehead"><div class="stage-caption"><span id="viewname">КАРТА ВЛАДЕНИЙ</span><span id="day"></span></div></div><div id="partyHeroBar" role="group" aria-label="Выбор героя" hidden></div><section class="hudGuide" id="hudGuide" aria-label="Первое знакомство" hidden></section><div id="surface"></div><aside id="armyGlance" aria-labelledby="armyGlanceTitle" hidden><div class="armyGlanceHead"><strong id="armyGlanceTitle">Войско героя</strong><button id="armyGlanceClose" type="button" aria-label="Закрыть список войска">×</button></div><ul id="armyGlanceUnits"></ul><button id="armyGlanceDetails" type="button">Навыки и снаряжение</button></aside><section id="mapVisit" class="visitCard" aria-label="Событие на карте" hidden><div role="status"><strong id="visitTitle"></strong><p id="visitBody"></p><button class="framebutton" id="visitRoute" type="button" hidden>К мосту</button></div><button id="visitClose" type="button" aria-label="Закрыть событие">×</button></section><div class="message" id="log" role="status" aria-live="polite"></div><div class="mapAction" id="mapAction" hidden><span id="mapInstruction"></span><span id="mapThreat" hidden></span><button class="primary" type="button" id="mapGo" hidden>Идти</button><button type="button" id="mapClear" title="Отменить маршрут" aria-label="Отменить маршрут" hidden>×</button><button type="button" id="mapOpenCastle">Открыть замок</button><button type="button" id="mapFindHero" title="Центрировать карту на герое">Найти героя</button><button type="button" id="mapWorld" title="Показать всю карту">Вся карта</button></div></section>
+<aside class="side" id="side">
+<div id="sideTop"></div>
+<div class="orderPanel"><div class="hud-section-title">Управление</div><div class="commands" role="group" aria-label="Команды карты">
+<button id="map" data-glyph="compass" title="Центрировать на герое"><span>К герою</span></button>
+<button id="hero" data-glyph="hero" title="Лист героя"><span>Герой</span></button>
+<button id="castle" data-glyph="keep" title="Янтарный замок"><span>Замок</span></button>
+<button id="sideMarch" data-glyph="path" title="Двигаться по выбранному маршруту"><span>Путь</span></button>
+<button id="endTurn" type="button" data-glyph="day" title="Завершить ход (E)" aria-label="Завершить ход" aria-keyshortcuts="E"><span>Завершить ход</span></button>
+<button id="sideQuest" data-glyph="scroll" title="Условия победы"><span>Задача</span></button>
+<button id="sideMaps" data-glyph="maps" title="Кампания и карты"><span>Карты</span></button>
+<button id="sideOptions" data-glyph="tools" title="Настройки игры"><span>Опции</span></button>
+</div></div><div id="sideDetail"></div></aside>
+<div id="resources" aria-label="Ресурсы"></div><div class="gameTurn"><button id="stageEnd" class="primary" type="button" title="Завершить ход (E)" aria-keyshortcuts="E" hidden><span>Завершить ход</span></button></div></main>
+</div>
+<dialog id="battleResult" aria-labelledby="battleResultTitle">
+ <p class="battleResultLabel">Итог боя</p><h2 id="battleResultTitle"></h2>
+ <p id="battleResultSummary"></p><p id="battleResultBlow"></p>
+ <div class="battleResultActions"><button class="framebutton" id="battleResultContinue" type="button">Продолжить</button><button class="framebutton" id="battleResultExit" type="button" hidden>Выйти из сценария</button></div>
+</dialog>
+<dialog id="fightPreview" aria-labelledby="fightPreviewTitle">
+ <p class="fightKicker" id="fightPreviewMode">Перед боем</p><h2 id="fightPreviewTitle">Встреча</h2>
+ <p id="fightPreviewVerdict"></p>
+ <details id="fightDetails"><summary>Состав войск</summary><div id="fightPreviewForces"></div></details><button class="fieldGuideShortcut" id="fightFieldGuide" type="button">Справочник войск</button>
+ <div class="fightPreviewActions"><button class="primary" id="fightPreviewAttack" type="button">Начать бой</button><button id="fightPreviewLeave" type="button">Отойти</button></div>
+</dialog>
+<dialog id="roadDialog" aria-labelledby="roadTitle">
+ <span class="roadKicker">Встреча на дороге</span>
+ <h2 id="roadTitle"></h2><p id="roadCompany"></p><p id="roadSpeech"></p>
+ <div id="roadActions" aria-label="Что ответить"></div>
+</dialog>
+<dialog id="frontMenu" aria-label="Главное меню игры «Герой и корона»">
+ <div class="frontScene">
+  <div class="frontBanner">
+   <h2 class="frontBannerName">Герой и корона</h2>
+   <svg class="frontFlagTitle" viewBox="0 0 640 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <defs>
+     <path id="frontFlagCurve" d="M 203 46 C 270 91 370 94 439 49"/>
+     <linearGradient id="frontFlagThread" x1="0" y1="51" x2="0" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1bd"/><stop offset=".6" stop-color="#f4d492"/><stop offset="1" stop-color="#d8a559"/>
+     </linearGradient>
+    </defs>
+    <text class="frontFlagLettering" fill="url(#frontFlagThread)"><textPath href="#frontFlagCurve" startOffset="50%">Герой и корона</textPath></text>
+   </svg>
+  </div>
+  <div class="frontBody">
+   <div class="frontActions" aria-label="Главное меню">
+    <div class="frontSigns">
+     <button type="button" class="frontPrimary frontSign" id="openMapList" autofocus>Новая игра</button>
+     <button type="button" class="frontSign" id="backToBoard" hidden>Продолжить партию</button>
+     <button type="button" class="frontSign" id="startMarch">Кампании</button>
+     <button type="button" class="frontSign friendGate" id="frontFriends" aria-haspopup="dialog">Матч с другом</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="kingdomDialog" aria-labelledby="kingdomTitle"><header class="dialoghead"><div><small>Большая карта · Разведка и развитие</small><h2 id="kingdomTitle">Выбери замок</h2></div><button id="kingdomBack" type="button" aria-label="Вернуться в главное меню">×</button></header><div class="kingdomDifficulty"><label for="kingdomSize">Размер карты<select id="kingdomSize"></select></label><label for="kingdomLevel">Сложность новой партии<select id="kingdomLevel" aria-describedby="kingdomLevelHelp"></select></label><p id="kingdomLevelHelp"></p></div><div id="kingdomChoices" class="kingdomChoices"></div></dialog>
+<dialog id="friendModes" aria-labelledby="friendModesTitle">
+ <header class="dialoghead"><div><span class="friendKicker">Два игрока · одна карта</span><h2 id="friendModesTitle">Матч с другом</h2></div><form method="dialog"><button aria-label="Закрыть" autofocus>✕</button></form></header>
+ <div class="friendModes">
+  <a href="https://amber-march-online.ermolife.chatgpt.site/?mode=live"><span class="friendModeIcon" aria-hidden="true">♜</span><span><strong>Онлайн</strong><small>Вы оба в игре сейчас.</small></span><span class="friendArrow" aria-hidden="true">›</span></a>
+  <a href="https://amber-march-online.ermolife.chatgpt.site/?mode=daily"><span class="friendModeIcon" aria-hidden="true">⌛</span><span><strong>День на ход</strong><small>У каждого 24 часа, чтобы сходить. Не нужно быть в игре одновременно.</small></span><span class="friendArrow" aria-hidden="true">›</span></a>
+ </div>
+ <p>Создай партию и отправь другу ссылку-приглашение.</p>
+</dialog>
+<dialog id="achievementsDialog" aria-labelledby="achievementsTitle"><form method="dialog" class="dialoghead"><h2 id="achievementsTitle">Достижения</h2><button value="close" aria-label="Закрыть достижения" autofocus>✕</button></form><p>Журнал кампаний хранится в этом браузере. Достижения ничего не меняют в игре.</p><div id="achievementSheet"></div></dialog>
+<dialog id="fieldGuide" aria-labelledby="fieldGuideTitle">
+ <div class="fieldGuideTop"><form method="dialog" class="dialoghead"><div><small>Герой и корона · Справочник</small><h2 id="fieldGuideTitle">Войска</h2></div><button value="close" aria-label="Закрыть справочник" autofocus>×</button></form>
+ <p>Характеристики в нашей игре. Урон и здоровье указаны за одного бойца.</p></div>
+ <nav id="fieldGuideTabs" aria-label="Замки и нейтральные отряды"></nav>
+ <section id="fieldGuideSelection" aria-labelledby="fieldGuideGroup"><h3 id="fieldGuideGroup"></h3><p id="fieldGuideSummary"></p><div id="fieldGuideCards"></div></section>
+ <details id="fieldGuideCompare"><summary>Сравнить урон двух отрядов</summary><div class="fieldCompareForm">
+ <label>Кто атакует<select id="fieldGuideAttacker"></select></label><label>Кого атакует<select id="fieldGuideTarget"></select></label>
+ <label>Бойцов атакует<input id="fieldGuideCount" type="number" inputmode="numeric" min="1" max="999" value="10"></label>
+ <label>Дистанция<select id="fieldGuideDistance"><option value="range">Издалека</option><option value="near">Вплотную</option></select></label>
+ </div><output id="fieldGuideEstimate" aria-live="polite"></output><small>Без навыков, артефактов и заклинаний героя.</small></details>
+</dialog>
+<dialog id="troopBook" aria-labelledby="troopBookTitle"><form method="dialog" class="dialoghead"><h2 id="troopBookTitle">Войска «Героев II»</h2><button value="close" aria-label="Закрыть справочник">✕</button></form><p>Шесть замков, 36 линий найма и 57 вариантов с улучшениями. Это справочник состава. Характеристики сверены с руководством и данными fheroes2; справочник не меняет баланс и не выбирает армию в нашей игре.</p><p id="troopBookArt">Оригинальные миниатюры появятся, если подключить свой AGG или ZIP через «Графика Heroes II».</p><div id="troopBookContent"></div><p><a href="https://github.com/ihhub/fheroes2/blob/1.1.17/src/fheroes2/monster/monster_info.cpp" target="_blank" rel="noopener noreferrer">Данные классических войск: fheroes2</a></p></dialog>
+<dialog id="installGame" aria-label="Установка игры"><form method="dialog"><div class="dialoghead"><h2>На главный экран</h2><button value="close" aria-label="Закрыть">✕</button></div><p><b>iPhone и iPad:</b> открой ссылку в Safari → «Поделиться» → «На экран Домой». Если есть переключатель «Открывать как веб-приложение», включи его.</p><p><b>Android:</b> открой ссылку в Chrome → ⋮ → «Добавить на главный экран» или «Установить».</p><p>Можно играть и без установки, прямо в браузере.</p><button type="button" id="installPrompt" class="primary" hidden>Установить</button></form></dialog>
+<dialog id="mapCatalog" aria-labelledby="catalogTitle"><header class="dialoghead atlas-titlebar"><div class="atlas-title"><span class="atlas-seal" aria-hidden="true">✥</span><div><span class="catalog-kicker">Одиночная игра</span><h2 id="catalogTitle">Выбрать сценарий</h2></div></div><div class="atlas-header-actions"><button type="button" id="catalogBack" aria-label="Назад в главное меню">В меню</button></div></header><div class="catalog-filters"><label>Найти карту <input id="catalogQuery" type="search" placeholder="Номер или название" autocomplete="off"></label><label>Область <select id="catalogRegion"></select></label><button type="button" id="catalogClear" hidden>Все карты</button></div><div class="catalog-grid"><section class="atlas-index"><div class="atlas-ribbon">Реестр карт</div><div id="catalogList" role="group" aria-label="Карты"></div></section><section class="atlas-leaf"><div class="atlas-ribbon">Разведка перед походом</div><aside id="catalogDetail"><div id="catalogHeading" class="catalog-heading" aria-live="polite"></div><div id="catalogLaunch" hidden><button type="button" class="primary" id="catalogBegin" disabled>Войти в сценарий</button></div><div id="catalogBrief"></div></aside><div id="catalogConfig" class="catalog-settings"><label>Размер карты <select id="catalogSize"></select></label><label>Сложность <select id="catalogDifficulty"></select></label></div><footer class="catalog-footer" aria-label="Запуск выбранного сценария"><p id="catalogLevelNote" class="levelNote"></p><button type="button" id="catalogFresh" class="framebutton" hidden>Продолжить сохранение</button><button type="button" id="catalogKingdoms" class="framebutton">Выбрать замок</button></footer><div id="catalogArtwork"></div></section></div></dialog>
+<dialog id="scenarioDialog" aria-labelledby="scenarioTitle"><form method="dialog" class="dialoghead"><h2 id="scenarioTitle">Кампании и сценарии</h2><button aria-label="Закрыть">✕</button></form><div id="scenarioList"></div></dialog><dialog id="questDialog"><form method="dialog"><div class="dialoghead"><h2 id="questTitle">Сценарий</h2><button value="close" aria-label="Закрыть">✕</button></div><p class="questScale" id="questScale"></p><p id="questText"></p><details id="hintRequest"><summary>Подсказка</summary><div class="questHint" id="nearMapDock"><div class="nextMarker"><strong id="goalText"></strong><span id="nextGuideText"></span><button id="guideRoute" type="button" hidden>Показать путь</button></div></div></details></form></dialog>
+<dialog id="relicPuzzle" aria-labelledby="relicTitle"><form method="dialog" class="dialoghead"><h2 id="relicTitle">Карта-загадка</h2><button aria-label="Закрыть карту-загадку">×</button></form><p id="relicCount"></p><div id="relicMap"></div><div class="town-actions"><button class="framebutton" type="button" id="relicMark" hidden>Показать место на карте</button><button class="primary" type="button" id="relicDig" hidden>Копать</button></div></dialog><dialog id="caravanDialog" aria-labelledby="caravanTitle">
+ <div class="caravanChoice">
+  <span class="caravanLabel">Живая карта</span>
+  <h2 id="caravanTitle">Груз на развилке</h2>
+  <p>Купец предлагает заплатить за груз. Или отдай его плотникам: они восстановят Старый брод, и им смогут пользоваться обе армии.</p>
+  <div class="caravanActions">
+   <button type="button" id="caravanGold"><strong>Взять 600 золотых</strong><span>Добавить в казну прямо сейчас</span></button>
+   <button type="button" id="caravanFord"><strong>Восстановить брод</strong><span>Открыть короткий путь через реку до конца партии</span></button>
+  </div>
+  <form method="dialog"><button class="framebutton caravanLater">Решить позже</button></form>
+ </div>
+</dialog>
+<dialog id="chestDialog" aria-labelledby="chestTitle"><form method="dialog" class="chestReward"><div aria-hidden="true" class="chestSigil">▣</div><h2 id="chestTitle">Сундук с сокровищами</h2><p id="chestReward"></p><button class="primary" value="ok" autofocus>Продолжить</button></form></dialog><dialog id="treasureChoice" aria-labelledby="treasureTitle"><div class="chestReward"><div class="chestSigil" aria-hidden="true">▣</div><h2 id="treasureTitle">Сундук с сокровищами</h2><p>Оставь золото для найма или отдай его местным и получи опыт.</p><button class="framebutton" id="treasureGold" type="button"></button><button class="framebutton" id="treasureXp" type="button"></button></div></dialog>
+<dialog id="skillChoice" aria-labelledby="skillChoiceTitle"><div class="chestReward"><div class="chestSigil" aria-hidden="true">✧</div><h2 id="skillChoiceTitle">Новый уровень</h2><p>Выбери один навык. Он действует до конца сценария.</p><div class="skillOptions" id="skillOptions"></div></div></dialog><dialog id="townDialog"><div id="townDialogBody"></div></dialog>
+<dialog id="playerNameDialog" aria-labelledby="playerNameTitle">
+  <form id="playerNameForm"><div class="dialoghead"><h2 id="playerNameTitle">Ник игрока</h2><button id="playerNameCancel" type="button" aria-label="Закрыть">✕</button></div>
+  <label for="playerNameInput">Как назвать героя?</label><input id="playerNameInput" name="nickname" type="text" maxlength="32" placeholder="Герой" autocomplete="nickname" enterkeyhint="done" dir="auto">
+  <p>Ник будет виден на карте и в листе героя. Сохраняется в этом браузере. Пустое поле оставит имя «Герой».</p>
+  <button class="primary" type="submit">Сохранить ник</button></form>
+</dialog><dialog id="menuMusicSettings" aria-labelledby="menuMusicTitle"><form method="dialog" class="dialoghead"><h2 id="menuMusicTitle">Музыка главного меню</h2><button aria-label="Закрыть настройки музыки">×</button></form><p id="menuTrackStatus" role="status"></p><p>Можно выбрать свою запись. Файл остаётся в этом браузере и не загружается на сайт.</p><label class="musicFile">Подключить аудиофайл из своей копии игры <input id="menuTrackFile" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.flac,.opus"></label><button id="builtinMenuTrack" type="button" class="framebutton">Вернуть «Свечи над трактом»</button></dialog><dialog id="settings"><form method="dialog"><div class="dialoghead"><h2>Настройки партии</h2><button value="close" aria-label="Закрыть">✕</button></div><label>Карта новой партии <select id="scenarioChoice"></select></label><label>Сложность новой партии <select id="difficulty"></select></label><p>Сложность меняет решения противника, а не численность его отрядов.</p><label>Скорость анимации героя <select id="travelTempo" aria-describedby="travelTempoNote"><option value="relaxed">Медленный</option><option value="classic">Обычный</option><option value="fast">Быстрый</option><option value="instant">Без анимации</option></select></label><p id="travelTempoNote">Не меняет дневной запас движения.</p><label class="check"><input type="checkbox" id="sound"> Звуки игры</label><label class="check"><input type="checkbox" id="menuMusicEnabled" checked> Музыка меню</label><div class="settingsReference"><button type="button" id="frontMusicSettings" class="framebutton">Тема меню</button> <button type="button" id="frontInstall" class="framebutton">Установить игру</button></div><fieldset class="classicGround"><legend>Оригинальная графика Heroes II</legend><p>Выбери HEROES2.AGG из своей копии или ZIP <a href="https://archive.org/download/HeroesofMightandMagicIITheSuccessionWars_1020/h2demo.zip" target="_blank" rel="noopener noreferrer">официальной демоверсии</a>. Распаковывать не нужно. На карте и в бою отрисуются доступные оригинальные элементы: земля, лес, всадники, крепости, рамка карты, кнопки, отряды, фон боя и панорама рыцарского замка. Сценарии остаются нашими.</p><label for="classicFile">Выбрать AGG или ZIP</label><input type="file" id="classicFile" accept=".agg,.zip" aria-describedby="classicStatus"><p id="classicStatus" role="status">Файл читается только на этом устройстве и не отправляется.</p><button type="button" id="classicOff" class="framebutton" hidden>Вернуть авторскую графику</button></fieldset><div class="settingsReference"><button type="button" id="troopReferenceOpen" class="framebutton">Оригинальные войска Heroes II</button></div><footer class="settingsStart"><button type="button" id="reset" class="primary">Начать новую партию</button></footer></form></dialog>
+<noscript><style>.gameBoot .shell{visibility:hidden}.gameBoot .bootLoader{display:none}</style><p class="bootMessage">Для игры включи JavaScript в браузере.</p></noscript><script type="module" src="./game.mjs?v=114"></script><script type="module" src="./install.mjs?v=64"></script></body></html>
