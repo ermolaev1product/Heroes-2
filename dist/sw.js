@@ -1,17 +1,42 @@
 'use strict';
-const VERSION='amber-local-v114', root=new URL(self.registration.scope);
+const VERSION='amber-local-v115', root=new URL(self.registration.scope);
 const shell=new URL('./',root).href;
-const FILES=[
- 'style.css','troops.css?v=83.1','classic.css?v=114.1','flag-title.css?v=1','game.mjs?v=114','party-resume.mjs','battle-motion.mjs?v=93','battle-guide.mjs?v=93','art.mjs?v=113','atlas-worker.mjs?v=113','terrain-worker.mjs?v=113','first-steps.mjs?v=60','map-description.mjs','landscape-composition.mjs','rival-development.mjs?v=111','rules.mjs?v=111','rival-plan.mjs?v=81','road-diplomacy.mjs?v=111','battle-outlook.mjs?v=86','scout-vision.mjs?v=79','fog-bank.mjs?v=62','classic-ground.mjs?v=41','classic-ground.mjs?v=19','scenarios.mjs?v=111','nearby-loot.mjs?v=92','hero-growth.mjs','kingdoms.mjs?v=81','art/kingdom-units/boar.svg','art/kingdom-units/bone-dragon.svg','art/kingdom-units/centaur.svg','art/kingdom-units/cyclops.svg','art/kingdom-units/dragon.svg','art/kingdom-units/druid.svg','art/kingdom-units/dwarf.svg','art/kingdom-units/elf.svg','art/kingdom-units/gargoyle.svg','art/kingdom-units/giant.svg','art/kingdom-units/goblin.svg','art/kingdom-units/golem.svg','art/kingdom-units/griffin.svg','art/kingdom-units/halfling.svg','art/kingdom-units/hydra.svg','art/kingdom-units/lich.svg','art/kingdom-units/mage.svg','art/kingdom-units/minotaur.svg','art/kingdom-units/mummy.svg','art/kingdom-units/ogre.svg','art/kingdom-units/orc.svg','art/kingdom-units/phoenix.svg','art/kingdom-units/roc.svg','art/kingdom-units/skeleton.svg','art/kingdom-units/sprite.svg','art/kingdom-units/troll.svg','art/kingdom-units/unicorn.svg','art/kingdom-units/vampire.svg','art/kingdom-units/wolf.svg','art/kingdom-units/zombie.svg','art/kingdoms/barbarian.svg','art/kingdoms/necromancer.svg','art/kingdoms/sorceress.svg','art/kingdoms/warlock.svg','art/kingdoms/wizard.svg','party-heroes.mjs?v=111','adventure-objectives.mjs?v=111','adventure-motion.mjs?v=51','campaign-progress.mjs?v=41','campaign-chapters.mjs?v=41','achievements.mjs?v=41','classic-ui.mjs','troop-reference.mjs?v=41',
- 'knight-town.mjs?v=111','relief-light.mjs','scene-ground.mjs','march-sound.mjs?v=112','woodland.mjs?v=49','map-detail.mjs?v=41','install.mjs?v=64','map-camera.mjs?v=41','manifest.webmanifest',
- 'art/troops/peasant.svg','art/hero-afoot.svg','art/troops/bow.webp','art/troops/pike.webp','art/troops/sword.webp','art/troops/rider.webp','art/troops/paladin.webp',
- 'art/amber-alley.webp','art/amber-town-day.webp','art/map-atlas.webp','art/army-atlas.webp','art/terrain-painted.webp','art/adventure-painted.webp','art/riders-march.webp',
- 'art/menu-sign.svg','art/carved-corner.svg','art/carved-vine.svg','art/ground-1996.webp','art/woodland-detail.webp','art/battle-lands.webp','art/battle-units.webp','art/app-192.png','art/app-512.png'
-].map(p=>new URL(p,root).href);
+// Required entrypoints below must match reference URLs, including query strings.
+const CORE=[
+ 'achievements.mjs?v=41','adventure-motion.mjs?v=51','adventure-objectives.mjs?v=111','art.mjs?v=113','atlas-worker.mjs?v=113',
+ 'battle-guide.mjs?v=93','battle-motion.mjs?v=93','battle-outlook.mjs?v=86','campaign-chapters.mjs?v=41','campaign-progress.mjs?v=41',
+ 'classic-ground.mjs?v=19','classic-ground.mjs?v=41','classic-ui.mjs','classic.css?v=114.1','first-steps.mjs?v=60',
+ 'flag-title.css?v=1','fog-bank.mjs?v=62','game.mjs?v=114','hero-growth.mjs','install.mjs?v=64',
+ 'kingdoms.mjs?v=81','knight-town.mjs?v=111','landscape-composition.mjs','magic.mjs?v=111','manifest.webmanifest',
+ 'map-camera.mjs?v=41','map-description.mjs','map-detail.mjs?v=41','march-sound.mjs?v=112','nearby-loot.mjs?v=100',
+ 'nearby-loot.mjs?v=111','party-heroes.mjs?v=111','party-resume.mjs','relics.mjs?v=111','relief-light.mjs',
+ 'rival-development.mjs?v=111','rival-plan.mjs?v=81','road-diplomacy.mjs?v=111','rules.mjs?v=111','scenarios.mjs?v=111',
+ 'scene-ground.mjs','scout-vision.mjs?v=111','style.css','terrain-worker.mjs?v=113','troop-reference.mjs?v=41',
+ 'troops.css?v=111','woodland.mjs?v=49',
+];
+const ART=[
+ 'art/adventure-painted.webp','art/amber-alley.webp','art/amber-cover.webp','art/amber-town-day.webp','art/amber-town.webp',
+ 'art/app-192.png','art/app-512.png','art/army-atlas.webp','art/battle-lands.webp','art/battle-units.webp',
+ 'art/carved-corner.svg','art/carved-vine.svg','art/ground-1996.webp','art/hero-afoot.svg','art/kingdom-units/boar.svg',
+ 'art/kingdom-units/bone-dragon.svg','art/kingdom-units/centaur.svg','art/kingdom-units/cyclops.svg','art/kingdom-units/dragon.svg','art/kingdom-units/druid.svg',
+ 'art/kingdom-units/dwarf.svg','art/kingdom-units/elf.svg','art/kingdom-units/gargoyle.svg','art/kingdom-units/giant.svg','art/kingdom-units/goblin.svg',
+ 'art/kingdom-units/golem.svg','art/kingdom-units/griffin.svg','art/kingdom-units/halfling.svg','art/kingdom-units/hydra.svg','art/kingdom-units/lich.svg',
+ 'art/kingdom-units/mage.svg','art/kingdom-units/minotaur.svg','art/kingdom-units/mummy.svg','art/kingdom-units/ogre.svg','art/kingdom-units/orc.svg',
+ 'art/kingdom-units/phoenix.svg','art/kingdom-units/roc.svg','art/kingdom-units/skeleton.svg','art/kingdom-units/sprite.svg','art/kingdom-units/troll.svg',
+ 'art/kingdom-units/unicorn.svg','art/kingdom-units/vampire.svg','art/kingdom-units/wolf.svg','art/kingdom-units/zombie.svg','art/kingdoms/barbarian.svg',
+ 'art/kingdoms/necromancer.svg','art/kingdoms/sorceress.svg','art/kingdoms/warlock.svg','art/kingdoms/wizard.svg','art/map-atlas.webp',
+ 'art/menu-sign.svg','art/riders-march.webp','art/terrain-painted.webp','art/troops/bow.webp','art/troops/paladin.webp',
+ 'art/troops/peasant.svg','art/troops/pike.webp','art/troops/rider.webp','art/troops/sword.webp','art/troops/ward.webp',
+ 'art/woodland-detail.webp',
+];
+const FILES=[...CORE,...ART].map(p=>new URL(p,root).href);
+const requiredURLs=new Set(CORE.map(p=>new URL(p,root).href));
 async function isGame(r){
- return !!(r.ok&&!r.redirected&&r.url.startsWith(root.origin)&&r.headers.get('content-type')?.includes('text/html')&&(await r.clone().text()).includes('id="frontMenu"'));
+ if(!r.ok||r.redirected||new URL(r.url).origin!==root.origin||!r.headers.get('content-type')?.includes('text/html'))return false;
+ const html=await r.clone().text();
+ return html.includes('id="frontMenu"')&&html.includes('name="offline-release" content="'+VERSION+'"');
 }
-const cacheableAsset=r=>r.ok&&!r.redirected&&!r.headers.get('content-type')?.includes('text/html');
+const cacheableAsset=r=>r.status===200&&!r.redirected&&!r.headers.get('content-type')?.includes('text/html');
 const fileURLs=new Set(FILES);
 function fetchOfflineAsset(url){
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),6000);
@@ -21,15 +46,22 @@ async function installAssets(){
  const cache=await caches.open(VERSION);
  // Reuse the HTTP cache and limit background prefetch concurrency. The first paint
  // never waits for installation. Auth HTML is never cached as a game or asset.
- let next=0;
+ let next=0;const missing=[];
  const lane=async()=>{
   while(next<FILES.length){
    const url=FILES[next++];
-   try{const r=await fetchOfflineAsset(url);if(cacheableAsset(r))await cache.put(url,r)}catch{}
+   try{
+    const r=await fetchOfflineAsset(url);
+    if(cacheableAsset(r)){await cache.put(url,r);continue}
+   }catch{}
+   if(requiredURLs.has(url))missing.push(url);
   }
  };
  await Promise.all(Array.from({length:3},lane));
- try{const r=await fetchOfflineAsset(shell);if(await isGame(r))await cache.put(shell,r)}catch{}
+ if(missing.length)throw new Error('Offline release is incomplete: '+missing.join(', '));
+ const r=await fetchOfflineAsset(shell);
+ if(!await isGame(r))throw new Error('Offline release shell does not match this cache');
+ await cache.put(shell,r);
 }
 self.addEventListener('install',e=>e.waitUntil(installAssets().then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
